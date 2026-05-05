@@ -1,0 +1,781 @@
+/* Kashmir conference — brand red #E31E24 & green #009639 shell */
+
+@keyframes km-gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 40%;
+  }
+  50% {
+    background-position: 100% 60%;
+  }
+}
+
+@keyframes km-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes checkin-welcome-card {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes checkin-welcome-eyebrow {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes checkin-welcome-name {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.82);
+  }
+  72% {
+    opacity: 1;
+    transform: translateY(0) scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes checkin-welcome-tagline {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes km-logo-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes km-logo-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(255, 255, 255, 0.35),
+      0 6px 20px rgba(0, 0, 0, 0.12);
+  }
+  50% {
+    box-shadow:
+      0 0 0 8px rgba(255, 255, 255, 0),
+      0 10px 28px rgba(0, 100, 50, 0.14);
+  }
+}
+
+.conference-page {
+  /* Fallback ≈ blend between logo red (#E31E24) and green (#009639) */
+  background-color: #5f6a4e;
+  --km-snow: #fafaf8;
+  --km-paper: #f3f2ef;
+  --km-forest: #2c3b2e;
+  --km-sage: #4d6250;
+  --km-sage-mid: #5f7362;
+  --km-berry: #7a454c;
+  --km-berry-soft: #8f5a61;
+  --km-ink: #454240;
+  --km-muted: #5c5855;
+  --km-line: rgba(77, 98, 80, 0.22);
+  --km-blush: rgba(125, 69, 76, 0.07);
+  /* High contrast on vivid logo red / green (outside light cards) */
+  --km-chrome: #ffffff;
+  --km-chrome-muted: rgba(255, 255, 255, 0.9);
+
+  position: relative;
+  isolation: isolate;
+  overflow-x: hidden;
+  min-height: 100vh;
+  min-height: 100dvh; /* dynamic viewport — mobile browser chrome */
+  padding: clamp(1rem, 3vw, 1.75rem) clamp(0.75rem, 4vw, 1.75rem)
+    clamp(2rem, 5vw, 3rem);
+  color: var(--km-chrome);
+}
+
+.conference-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  /* Logo #E31E24 ↔ #009639: ~half the axis red-leaning, narrow blend @50%, then green */
+  background: linear-gradient(
+    135deg,
+    #e31e24 0%,
+    #e02028 7%,
+    #d52834 14%,
+    #c63342 20%,
+    #b73f50 26%,
+    #a54a53 32%,
+    #905351 38%,
+    #7c594c 44%,
+    #685e46 48%,
+    #545f42 50%,
+    #3f633f 52%,
+    #2f6c3b 58%,
+    #1f7837 66%,
+    #0f8634 76%,
+    #059437 86%,
+    #009639 94%,
+    #008c34 100%
+  );
+  background-size: 100% 100%;
+}
+
+.conference-main {
+  width: 100%;
+  max-width: min(520px, 100%);
+  margin-inline: auto;
+  position: relative;
+  z-index: 0;
+}
+
+/* Check-in (/): heading + card share one column; logo starts from the top (not /dashboard) */
+.conference-page.conference-checkin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: max(env(safe-area-inset-top, 0px), clamp(0.65rem, 2.5vh, 1.25rem));
+  padding-bottom: clamp(1.5rem, 4vh, 3rem);
+}
+
+.conference-page.conference-checkin .conference-hero {
+  max-width: min(520px, 100%);
+  width: 100%;
+  margin-inline: auto;
+  margin-bottom: clamp(1rem, 2.5vh, 1.75rem);
+}
+
+.conference-page.conference-checkin .conference-hero--stack-main {
+  margin-bottom: 0;
+}
+
+.conference-page.conference-checkin .conference-hero-body {
+  max-width: 100%;
+}
+
+.conference-checkin-stack {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.conference-page.conference-checkin .conference-main {
+  width: 100%;
+  max-width: min(432px, 85%);
+  margin-inline: auto;
+  /* Clear separation: event title reads first; barcode block sits lower */
+  margin-top: clamp(3rem, 11vh, 7.5rem);
+}
+
+/* Mobile: logo at top; heading + card vertically centered in remaining space */
+@media (max-width: 639px) {
+  .conference-page.conference-checkin {
+    min-height: 100dvh;
+    min-height: 100svh;
+    padding-top: max(env(safe-area-inset-top, 0px), 0.5rem);
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), 1.25rem);
+  }
+
+  .conference-page.conference-checkin .conference-hero--stack-main {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 0;
+    width: 100%;
+    max-width: min(520px, 100%);
+    margin-bottom: 0;
+  }
+
+  .conference-page.conference-checkin .conference-logo-anchor {
+    flex-shrink: 0;
+  }
+
+  .conference-page.conference-checkin .conference-checkin-stack {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    min-height: 0;
+    /* Extra bottom inset so the title + card sit higher than true vertical center */
+    padding-bottom: clamp(2rem, 11vh, 6rem);
+    box-sizing: border-box;
+  }
+
+  .conference-page.conference-checkin .conference-main {
+    margin-top: clamp(0.35rem, 1.6vh, 0.85rem);
+  }
+}
+
+.conference-page.conference-checkin .conference-title {
+  font-size: clamp(2.45rem, 7vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+/* Dashboard: horizontally centered column, full-width up to a comfortable max */
+.conference-page.dashboard-app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.conference-page.dashboard-app .conference-main {
+  max-width: min(56rem, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.conference-page.dashboard-app .conference-hero {
+  width: 100%;
+  max-width: min(52rem, 100%);
+  margin-inline: auto;
+}
+
+.conference-page.dashboard-app .conference-hero-body {
+  align-items: center;
+  text-align: center;
+}
+
+.conference-page.dashboard-app .conference-brand-text {
+  text-align: center;
+  width: 100%;
+}
+
+.conference-page.dashboard-app .conference-subtitle {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  max-width: 42rem;
+}
+
+.conference-page.dashboard-app .conference-hero-actions {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Date blocks always stack (mobile → large desktop), same order as mobile. */
+.conference-page.dashboard-app .dashboard-days {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 56rem;
+  margin-inline: auto;
+  gap: clamp(1.35rem, 3vw, 2.25rem);
+  align-items: stretch;
+}
+
+.conference-page.dashboard-app .dashboard-day-block {
+  width: 100%;
+  max-width: min(36rem, 100%);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.conference-page.dashboard-app .dashboard-err,
+.conference-page.dashboard-app .conference-main > .muted {
+  text-align: center;
+  width: 100%;
+  max-width: 36rem;
+}
+
+.conference-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.65rem, 2vw, 1rem);
+  width: 100%;
+  max-width: min(52rem, 100%);
+  margin: 0 auto 1.5rem;
+  padding-top: clamp(0.25rem, 1.2vw, 0.65rem);
+  text-align: center;
+  animation: km-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.conference-logo-anchor {
+  flex-shrink: 0;
+}
+
+.conference-hero-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-width: 0;
+  width: 100%;
+  max-width: min(40rem, 100%);
+  padding-top: 0;
+}
+
+.conference-logo-wrap {
+  flex-shrink: 0;
+  padding: 0.4rem;
+  border-radius: 20px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.42),
+    rgba(255, 255, 255, 0.2),
+    rgba(255, 255, 255, 0.08)
+  );
+  animation: km-logo-glow 4.5s ease-in-out infinite;
+}
+
+.conference-logo {
+  display: block;
+  max-height: 92px;
+  width: auto;
+  max-width: min(100%, 280px);
+  height: auto;
+  object-fit: contain;
+  border-radius: 14px;
+  animation: km-logo-float 4s ease-in-out infinite;
+}
+
+.conference-brand-text {
+  min-width: 0;
+  width: 100%;
+}
+
+.conference-title {
+  margin: 0;
+  font-size: clamp(1.35rem, 4vw, 1.95rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.18;
+  background: linear-gradient(118deg, #f4ecee 0%, #d8e8da 48%, #e8dedc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #f4ecee;
+}
+
+.conference-subtitle {
+  margin: 0.55rem auto 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--km-chrome-muted);
+  font-weight: 500;
+  max-width: 38rem;
+}
+
+.conference-hero-actions {
+  margin-top: 1.1rem;
+  display: flex;
+  justify-content: center;
+  animation: km-fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.conference-main > .card {
+  animation: km-fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.conference-page.conference-checkin .conference-main > .card.welcome.checkin-welcome {
+  animation: checkin-welcome-card 0.5s cubic-bezier(0.22, 1, 0.36) both;
+}
+
+.conference-page.conference-checkin .checkin-welcome-eyebrow {
+  opacity: 0;
+  animation: checkin-welcome-eyebrow 0.45s ease-out 0.08s forwards;
+  font-size: 1rem;
+  letter-spacing: 0.14em;
+}
+
+.conference-page.conference-checkin .checkin-welcome-name {
+  opacity: 0;
+  animation: checkin-welcome-name 0.9s cubic-bezier(0.34, 1.35, 0.45, 1) 0.18s forwards;
+  font-size: clamp(2.35rem, 9vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.12;
+}
+
+.conference-page.conference-checkin .checkin-welcome-tag {
+  opacity: 0;
+  animation: checkin-welcome-tagline 0.4s ease-out 0.65s forwards;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--km-forest);
+}
+
+.conference-main .dashboard-days .dashboard-day-block {
+  animation: km-fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.conference-main .dashboard-days .dashboard-day-block:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.conference-main .dashboard-days .dashboard-day-block:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.conference-page .card {
+  color: var(--km-ink);
+  border-radius: 18px;
+  border-color: var(--km-line);
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.22),
+    0 14px 32px -10px rgba(0, 0, 0, 0.35);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.conference-page .card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 16px -4px rgba(0, 0, 0, 0.28),
+    0 18px 40px -12px rgba(0, 0, 0, 0.4);
+}
+
+/* Check-in scan: secondary, compact, lighter footprint */
+.conference-page.conference-checkin .checkin-scan-card {
+  width: 100%;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: 0.5rem 0.62rem;
+  border-radius: 14px;
+  border-color: rgba(77, 98, 80, 0.16);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.08),
+    0 6px 16px -8px rgba(0, 0, 0, 0.18);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.conference-page.conference-checkin .checkin-scan-card:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 2px 5px rgba(0, 0, 0, 0.1),
+    0 8px 20px -10px rgba(0, 0, 0, 0.22);
+}
+
+.conference-page.conference-checkin .checkin-scan-card .manual {
+  margin-top: 0;
+  gap: 0.38rem;
+}
+
+.conference-page .manual textarea {
+  background-color: #f2f0eb;
+  color: var(--km-ink);
+  border-radius: 14px;
+  border-color: rgba(77, 98, 80, 0.28);
+  font-size: 0.95rem;
+  padding: 0.8rem 0.9rem;
+  min-height: 3.25rem;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.conference-page .manual textarea:focus {
+  outline: none;
+  border-color: var(--km-sage-mid);
+  box-shadow:
+    0 0 0 3px rgba(77, 98, 80, 0.2),
+    0 0 22px -6px var(--km-blush);
+}
+
+.conference-page .manual label {
+  font-weight: 600;
+  color: var(--km-forest);
+}
+
+.conference-page .welcome .name {
+  color: var(--km-sage);
+}
+
+.conference-page .btn-ghost {
+  border-color: rgba(232, 228, 224, 0.35);
+  color: var(--km-chrome);
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.conference-page .btn-ghost:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.08),
+    rgba(212, 232, 218, 0.06)
+  );
+  border-color: rgba(212, 232, 218, 0.35);
+}
+
+.conference-page .btn-ghost:active {
+  transform: scale(0.98);
+}
+
+/* Numbers / labels on light cards only */
+.conference-page .card.dashboard-total .dashboard-big,
+.conference-page .dashboard-tile .dashboard-tile-count {
+  color: var(--km-sage);
+}
+
+.conference-page .dashboard-tile .dashboard-tile-label {
+  color: var(--km-muted);
+}
+
+/* Section headings sit on the dark page, not on cards */
+.conference-page .dashboard-section-title,
+.conference-page .dashboard-day-title {
+  color: #cdd9cf;
+}
+
+.conference-page .conference-main > .muted {
+  color: var(--km-chrome-muted);
+}
+
+.conference-page .conference-main > .err-msg {
+  color: #f0a8a8;
+}
+
+
+@media (min-width: 1024px) {
+  .conference-page.conference-checkin .conference-checkin-stack {
+    padding-top: clamp(0.8rem, 2vh, 1.35rem);
+  }
+
+  .conference-page.conference-checkin .conference-main {
+    max-width: min(420px, 100%);
+    margin-top: clamp(1.5rem, 4vh, 2.4rem);
+  }
+
+  .conference-page.conference-checkin .checkin-scan-card {
+    padding: 0.8rem 0.95rem;
+  }
+
+  .conference-page.conference-checkin .manual textarea#badge-text {
+    height: 2.75rem;
+    min-height: 2.75rem;
+    max-height: 2.75rem;
+    font-size: 0.88rem;
+    padding: 0.5rem 0.75rem;
+  }
+}
+
+.conference-page.conference-checkin .checkin-scan-label {
+  display: block;
+  text-align: center;
+  font-size: clamp(0.8rem, 2.1vw, 0.92rem);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--km-muted);
+  margin-bottom: 0.36rem;
+}
+
+/* Compact fixed-height badge field (no resize handle) */
+.conference-page.conference-checkin .manual textarea#badge-text {
+  resize: none;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  height: 2.45rem;
+  min-height: 2.45rem;
+  max-height: 2.45rem;
+  padding: 0.4rem 0.62rem;
+  font-size: 0.84rem;
+  line-height: 1.32;
+  overflow-y: auto;
+}
+
+.conference-page.conference-checkin .manual textarea#badge-text:focus {
+  box-shadow:
+    0 0 0 2px rgba(77, 98, 80, 0.14),
+    0 2px 10px -4px rgba(0, 0, 0, 0.12);
+}
+@media (prefers-color-scheme: dark) {
+  .conference-page {
+    background-color: #4a5640;
+    --km-snow: #1a1c1a;
+    --km-paper: #222524;
+    --km-forest: #c5d4c7;
+    --km-sage: #9aaf9c;
+    --km-sage-mid: #b4c4b6;
+    --km-berry: #c49aa0;
+    --km-berry-soft: #d4aeb3;
+    --km-ink: #e8e6e3;
+    --km-muted: #a8a5a1;
+    --km-line: rgba(154, 175, 156, 0.28);
+    --km-blush: rgba(196, 154, 160, 0.12);
+    --km-chrome: #ffffff;
+    --km-chrome-muted: rgba(255, 255, 255, 0.9);
+
+    color: var(--km-chrome);
+  }
+
+  .conference-page::before {
+    /* Same balance as default: red ~0–48%, blend ~50%, green ~52–100% */
+    background: linear-gradient(
+      135deg,
+      #c91922 0%,
+      #c41d28 7%,
+      #b72632 14%,
+      #a93440 20%,
+      #9a414d 26%,
+      #884b50 32%,
+      #76534e 38%,
+      #645949 44%,
+      #545d44 48%,
+      #435f40 50%,
+      #33633d 52%,
+      #256c39 58%,
+      #177735 66%,
+      #0b8532 76%,
+      #049335 86%,
+      #009639 94%,
+      #008a32 100%
+    );
+    background-size: 100% 100%;
+    opacity: 1;
+  }
+
+  .conference-logo-wrap {
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.14),
+      rgba(255, 255, 255, 0.06),
+      rgba(0, 0, 0, 0.12)
+    );
+  }
+
+  .conference-title {
+    background: linear-gradient(118deg, #f4ecee 0%, #d8e8da 48%, #e8dedc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: #f4ecee;
+  }
+
+  .conference-subtitle {
+    color: var(--km-chrome-muted);
+  }
+
+  .conference-page .manual label {
+    color: var(--km-sage-mid);
+  }
+
+  .conference-page.conference-checkin .checkin-scan-label {
+    color: var(--km-muted);
+  }
+
+  .conference-page.conference-checkin .checkin-scan-card {
+    border-color: rgba(154, 175, 156, 0.22);
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.4),
+      0 8px 20px -12px rgba(0, 0, 0, 0.55);
+  }
+
+  .conference-page.conference-checkin .checkin-scan-card:hover {
+    box-shadow:
+      0 2px 4px rgba(0, 0, 0, 0.45),
+      0 10px 24px -12px rgba(0, 0, 0, 0.5);
+  }
+
+  .conference-page.conference-checkin .manual textarea#badge-text:focus {
+    box-shadow:
+      0 0 0 2px rgba(180, 196, 182, 0.35),
+      0 2px 12px -4px rgba(0, 0, 0, 0.35);
+  }
+
+  .conference-page.conference-checkin .checkin-welcome-tag {
+    color: var(--km-sage-mid);
+  }
+
+  .conference-page .manual textarea {
+    background-color: #1a1f1c;
+    color: var(--km-ink);
+  }
+
+  .conference-page .welcome .name {
+    color: var(--km-sage-mid);
+  }
+
+  .conference-page .btn-ghost {
+    color: var(--km-chrome);
+    border-color: rgba(232, 228, 224, 0.35);
+  }
+
+  .conference-page .btn-ghost:hover {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.08),
+      rgba(212, 232, 218, 0.06)
+    );
+    border-color: rgba(212, 232, 218, 0.35);
+  }
+
+  .conference-page .card.dashboard-total .dashboard-big,
+  .conference-page .dashboard-tile .dashboard-tile-count {
+    color: var(--km-sage-mid);
+  }
+
+  .conference-page .dashboard-section-title,
+  .conference-page .dashboard-day-title {
+    color: #cdd9cf;
+  }
+
+  .conference-page .dashboard-tile .dashboard-tile-label {
+    color: var(--km-muted);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .conference-page::before,
+  .conference-logo-wrap,
+  .conference-logo,
+  .conference-hero,
+  .conference-hero-actions,
+  .conference-main > .card,
+  .conference-main .dashboard-days .dashboard-day-block {
+    animation: none !important;
+  }
+
+  .conference-page.conference-checkin .checkin-welcome-eyebrow,
+  .conference-page.conference-checkin .checkin-welcome-name,
+  .conference-page.conference-checkin .checkin-welcome-tag {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .conference-page .card:hover {
+    transform: none;
+  }
+}
